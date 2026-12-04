@@ -5,19 +5,14 @@ import math
 day3data = get_data(day=3, year=2026)
 
 def count_squares(data):
-    row_list = data.split()
-
-    # this bit is translating the trees into [x,y] coordinates
-    translated_data = []
-    for n, row in enumerate(row_list):
-        row_translate = [[n, index] for index, i in enumerate(row) if i == "#"]
-
-        if row_translate != []:
-            translated_data.append(row_translate)
-
-        coords = [item for sublist in translated_data for item in sublist]
-
-        coords = set(map(tuple, coords))
+    rows = data.split()
+    
+    coords = {
+        (row, col)
+        for row, line in enumerate(rows)
+        for col, char in enumerate(line)
+        if char == "#"
+    }
 
     square_count = 0
     for (x1, y1), (x2, y2) in combinations(coords, 2):
