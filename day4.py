@@ -3,11 +3,6 @@ from collections import defaultdict
 
 day4data = get_data(day=4, year=2026)
 
-# for each row count the number of letters 
-# if 0 or 1 unique letters, count is 1
-# if 2 unique letters, count is 2 (xy) if space between letters is even, or 3 if odd
-# if 3 unique letters, 
-
 def test_pattern(barcode, k): # k is the length of the solution to test
 
     barcode_dict = defaultdict(list)
@@ -43,3 +38,6 @@ example="rgbrgbrgbr\n?rv\no??v???y\n??bg?v??\n??b?????\n???"
 
 print(test_all_barcodes(example))
 print(test_all_barcodes(day4data))
+
+day4part2data = day4data.replace('\n', '')
+print(test_all_barcodes(day4part2data))
